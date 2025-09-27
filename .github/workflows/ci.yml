@@ -1,13 +1,15 @@
 name: CI Demo
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Say hello
         run: echo "Hello from act on macOS!"
@@ -16,7 +18,6 @@ jobs:
         env:
           MY_SECRET: ${{ secrets.MY_SECRET }}
         run: |
-          # Show masked check, not the actual secret
           echo "Secret length: ${#MY_SECRET}"
           echo "$MY_SECRET" | sha256sum | cut -c1-8
 

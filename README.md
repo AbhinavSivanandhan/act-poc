@@ -1,3 +1,4 @@
+
 ---
 
 # ⚡ Using `act` to Run GitHub Actions Locally
@@ -151,3 +152,46 @@ Job succeeded
 * On Apple Silicon, set `--container-architecture linux/amd64`.
 
 This workflow ensures you can debug CI/CD pipelines locally before pushing to GitHub.
+
+---
+
+## 🛠️ General Hint: Linting Workflows
+
+Yes, you can lint locally:
+
+* Install **actionlint** (Go-based linter for GitHub Actions):
+
+  ```bash
+  brew install actionlint
+  ```
+
+* Run:
+
+  ```bash
+  actionlint
+  ```
+
+It will validate `.github/workflows/*.yml` against GitHub’s schema.
+This is the best way to catch YAML issues before pushing.
+
+---
+
+## 🔄 Dependabot
+
+This repo uses **Dependabot** to keep GitHub Actions up to date.
+The config file is stored at `.github/dependabot.yml` (outside the `workflows` folder).
+Dependabot runs weekly and will automatically open PRs to bump action versions (e.g., `actions/checkout`).
+This helps ensure workflows stay secure and aligned with the latest GitHub releases.
+
+Example config:
+
+```yaml
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/" # location of your workflows
+    schedule:
+      interval: "weekly"
+```
+
+---
